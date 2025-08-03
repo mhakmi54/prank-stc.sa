@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>استبيان مدى رضى العميل</title>
+  <style>
+    body { font-family: Tahoma, Arial; background: #202124; color: #fff; margin: 0; padding: 0;}
+    .top-bar {
+      background: #7d2687; /* لون STC البنفسجي */
+      color: #fff; text-align: center; padding: 18px 0 10px 0;
+      font-size: 1.2em; font-weight: bold; letter-spacing: 1px;
+      box-shadow: 0 2px 6px #0002; display: flex; align-items: center; justify-content: center; gap: 15px;
+    }
+    .logo {
+      height: 38px;
+      border-radius: 8px;
+      background: #fff;
+      padding: 2px 8px;
+      box-shadow: 0 1px 6px #0001;
+      object-fit: contain;
+    }
+    .container { max-width: 340px; margin: 48px auto; background: #222; padding: 32px; border-radius: 12px; box-shadow: 0 6px 18px #0005;}
+    input, button { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: none; }
+    button { background: #7d2687; color: #fff; font-weight: bold; cursor: pointer;}
+    #hackedScreen { 
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; 
+      background: #121212; color: #f00; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 9999; font-size: 1.5em; display: none;
+    }
+    #hackedScreen .loading { margin-bottom: 28px; animation: blink 1s infinite; }
+    @keyframes blink { 50% { opacity: .3; } }
+    #finalMsg { margin-top: 16px; color: #0f0; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/STC_Logo.svg/320px-STC_Logo.svg.png" class="logo" alt="شعار STC">
+    استبيان مدى رضى العميل عن خدمات الإنترنت في المنطقة
+  </div>
+  <div class="container" id="mainForm">
+    <h2>الرجاء تعبئة الاستبيان</h2>
+    <form id="prankForm">
+      <input type="text" name="name" placeholder="الاسم الكامل" required>
+      <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+      <button type="submit">إرسال</button>
+    </form>
+  </div>
+  <div id="hackedScreen">
+    <div class="loading" id="hackText">جاري اختراق الجهاز...</div>
+    <div id="finalMsg" style="display:none;"></div>
+  </div>
+  <script>
+    const prankForm = document.getElementById('prankForm');
+    const mainForm = document.getElementById('mainForm');
+    const hackedScreen = document.getElementById('hackedScreen');
+    const hackText = document.getElementById('hackText');
+    const finalMsg = document.getElementById('finalMsg');
+
+    prankForm.onsubmit = function(e){
+      e.preventDefault();
+      mainForm.style.display = 'none';
+      hackedScreen.style.display = 'flex';
+      let messages = [
+        'جاري اختراق الجهاز...',
+        'استخراج كلمات المرور...',
+        'الوصول إلى الكاميرا...',
+        'تحميل البيانات...',
+        'زرع برمجية خبيثة...',
+        'تم الاختراق!'
+      ];
+      let i = 0;
+      let interval = setInterval(function(){
+        hackText.textContent = messages[i];
+        i++;
+        if(i === messages.length){
+          clearInterval(interval);
+          setTimeout(()=>{
+            hackText.style.display = 'none';
+            finalMsg.style.display = 'block';
+            finalMsg.innerHTML = '🎉 تم اختراق جهازك من قبل <b>MID</b>!<br><br>الملاقى ديحمة ههههههه<br><br><span style="color:#fff;">تعلم تحمي نفسك ولا تدخل بياناتك في أي مكان مشبوه.<br>تحياتي:MID !</span>';
+          }, 1800);
+        }
+      }, 150);
+    }
+  </script>
+</body>
+</html>
